@@ -4,14 +4,14 @@ import { StyleSheet, Text, View } from 'react-native';
 import { Appbar, Card } from 'react-native-paper';
 
 // or any files within the Snack
-import AssetExample from './components/AssetExample';
+import Login from './components/Login';
 
 export default function App() {
   return (
     <View style={styles.container}>
       <Appbar style={styles.navbar}><Text style={styles.paragraph}>Controle de Acesso</Text></Appbar>
       <Card style={styles.card}>
-        <AssetExample />
+        <Login />
       </Card>
     </View>
   );
