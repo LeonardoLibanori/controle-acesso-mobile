@@ -1,31 +1,31 @@
-import { Text, View, StyleSheet, Image } from 'react-native';
+import { Text, View, StyleSheet, Image, TextInput } from 'react-native';
 
 export default function AssetExample() {
   return (
     <View style={styles.container}>
-      <Text style={styles.paragraph}>
-        Local files and assets can bbrinjiioby dragging and teste them into the editor
-      </Text>
-      <Image style={styles.logo} source={require('../assets/snack-icon.png')} />
+      <TextInput style={styles.paragraph} placeholder='Login'></TextInput>
+      <TextInput style={styles.paragraph} placeholder='Senha'></TextInput>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
-    alignItems: 'center',
-    justifyContent: 'center',
+    width:'100%',
+    alignItems: 'flex-start',
     padding: 24,
   },
   paragraph: {
-    margin: 24,
-    marginTop: 0,
+    marginTop: 16,
+    width: '100%',
     fontSize: 14,
+    color: '#32393b',
     fontWeight: 'bold',
-    textAlign: 'center',
-  },
-  logo: {
-    height: 128,
-    width: 128,
+    textAlign: 'start',
+    borderWidth: 1,
+    borderColor: '#CCC',
+    borderRadius: 8,
+    padding: 12,
+    backgroundColor:'#CCC'
   }
 });
