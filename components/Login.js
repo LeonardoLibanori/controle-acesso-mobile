@@ -1,26 +1,24 @@
 import { View, StyleSheet, TextInput, Alert } from 'react-native';
 import { Button } from 'react-native-paper';
 import { useState } from 'react';
-import { mockUsers } from '../data/MockUsers';
+import { getUsers } from '../data/UserStorage';
 
-export default function Login() {
+export default function Login({ onLogin }) {
 
   const [login, setLogin] = useState('');
   const [senha, setSenha] = useState('');
 
-  function handleLogin() {
+  async function handleLogin() {
 
-    const user = mockUsers.find(
+    const users = await getUsers();
+    const user = users.find(
       (item) =>
-        item.login === login &&
+        item.login.toLowerCase() === login.trim().toLowerCase() &&
         item.password === senha
     );
 
     if (user) {
-      Alert.alert(
-        'Sucesso!',
-        `Bem-vindo, ${user.name}`
-      );
+      onLogin(user);
     } else {
       Alert.alert(
         'Erro',
@@ -32,10 +30,10 @@ export default function Login() {
   return (
     <View style={styles.container}>
       <TextInput style={styles.paragraph} value={login}
-        onChangeText={setLogin} placeholder='Login'></TextInput>
+        onChangeText={setLogin} autoCapitalize='none' autoCorrect={false} placeholder='Login'></TextInput>
       <TextInput style={styles.paragraph} value={senha}
         onChangeText={setSenha} secureTextEntry placeholder='Senha'></TextInput>
-      <Button smode="contained"
+      <Button mode="text"
         style={styles.Button}
         labelStyle={styles.buttonText} onPress={handleLogin}>Entrar</Button>
     </View>
@@ -73,6 +71,6 @@ const styles = StyleSheet.create({
   buttonText: {
     fontSize: 14,
     fontWeight: 'bold',
-    textcolor: '#ffffff',
+    color: '#ffffff',
   }
 });

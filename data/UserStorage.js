@@ -2,6 +2,14 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 
 const USERS_KEY = '@controle-acesso/users';
 
+// Na primeira abertura, grava os usuários iniciais para que alguém consiga entrar.
+export async function seedUsers(initialUsers) {
+  const storedUsers = await AsyncStorage.getItem(USERS_KEY);
+  if (storedUsers === null) {
+    await saveUsers(initialUsers);
+  }
+}
+
 export async function getUsers() {
   const storedUsers = await AsyncStorage.getItem(USERS_KEY);
   return storedUsers ? JSON.parse(storedUsers) : [];
